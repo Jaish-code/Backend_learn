@@ -1,6 +1,5 @@
-1. CREATE SCHEAMA IN DATABASE(WORKBENCH) NAMED - "airbnb"
-2. CREATE TABLE IN DATABASE NAMED - homes
-3. CONNECT TO PROJECT : i. run command on terminal : npm install --save mysql2
-                        ii. Create new file Named: databaseUtil.js in utils folder
-4. INSERT data in table IN workbench (only one home)
-5. quering in app.js
+1. in home.js (models) empty all methods (because till now we are doing file handling now we will be using databases)
+2. remove the test code from app.js (db.execute())
+3. update fetchAll() method it will return a promise
+4. update storeController where Home.fetchAll is calling (handle prommise)
+5. update all the controllers (host,store) according to db promise (where using Home.fetchAll().then())

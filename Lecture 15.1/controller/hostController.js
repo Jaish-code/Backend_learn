@@ -9,13 +9,14 @@ exports.getAddHome = (req, res) => {
 };
 
 exports.hostHomeList = (req, res, next) => {
-  Home.fetchAll((registeredHomes) => {
+  // updated controller according to db promise
+  Home.fetchAll().then(([registeredHomes,fields])=>{
     res.render("./host/host-home-list", {
       registeredHomes: registeredHomes,
       pageTitle: "Host Home List",
       currentPage: "hostHomeList",
     });
-  });
+  })
 };
 
 

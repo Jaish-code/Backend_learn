@@ -1,25 +1,27 @@
 const Home = require("../models/homes");
 const Favourites = require("../models/favourites");
 
-exports.welcome = (req, res) => {
-  Home.fetchAll((registeredHomes) => {
+exports.welcome = (req, res, next) => {
+  // updated controller according to db promise
+  Home.fetchAll().then(([registeredHomes,fields]) => {
     res.render("./store/welcome", {
       registeredHomes: registeredHomes,
       pageTitle: "Airbnb Home",
       currentPage: "welcome",
-    });
-  });
+    }) ;
+})
 };
 
-exports.getHomes = (req, res) => {
-  Home.fetchAll((registeredHomes) => {
-    res.render("./store/home", {
+exports.getHomes = (req, res, next) => {
+  // updated controller according to db promise
+  Home.fetchAll().then(([registeredHomes,fields])=>{
+      res.render("./store/home", {
       registeredHomes: registeredHomes,
       pageTitle: "Airbnb Home",
       currentPage: "home",
     });
-  });
-};
+}) 
+}
 
 exports.getBookings = (req, res) => {
   res.render("./store/bookings", {

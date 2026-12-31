@@ -5,13 +5,6 @@ const path = require('path');
 const hostRouter = require('./routing/hostRouter');
 const storeRouter = require('./routing/storeRouter');
 const notFound = require('./controller/notFound')
-const db = require('./utils/databaseUtil');
-
-db.execute('SELECT * FROM homes').then(([rows,fields])=>{
-    console.log("gettng from db: ", rows);
-}).catch(error=>{
-    console.log("error occurd: ",error);
-})
 
 // external Module
 const express = require('express');
