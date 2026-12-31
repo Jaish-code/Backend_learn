@@ -1,5 +1,5 @@
-1. in home.js (models) empty all methods (because till now we are doing file handling now we will be using databases)
-2. remove the test code from app.js (db.execute())
-3. update fetchAll() method it will return a promise
-4. update storeController where Home.fetchAll is calling (handle prommise)
-5. update all the controllers (host,store) according to db promise (where using Home.fetchAll().then())
+1. add description fields in home change constructor and usage: i. add description and id in contructor of homes.js (models)
+2. add description field everywhere we are saveing home like :  
+i. update edit-home.ejs= add description field : <textarea>
+ii. update in hostController postEditHome = add description field when fetching from req.body
+3. update save() method in homes.js according to database (db.execute())

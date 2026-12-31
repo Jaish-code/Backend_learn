@@ -1,6 +1,6 @@
 const Home = require("../models/homes");
 
-exports.getAddHome = (req, res) => {
+exports.getAddHome = (req, res,next) => {
   res.render("./host/edit-home", {
     pageTitle: "Hosting Form",
     currentPage: "host-home",
@@ -20,14 +20,9 @@ exports.hostHomeList = (req, res, next) => {
 };
 
 
-exports.postAddHome = (req, res) => {
-  const home = new Home(
-    req.body.houseName,
-    req.body.location,
-    req.body.price,
-    req.body.rating,
-    req.body.photo,
-  );
+exports.postAddHome = (req, res, next) => {
+  const {houseName,location,price,rating,photo,description} = req.body;
+  const home = new Home(houseName,location,price,rating,photo,description);
   home.save();
   res.redirect('/host/host-home-list');
 };
