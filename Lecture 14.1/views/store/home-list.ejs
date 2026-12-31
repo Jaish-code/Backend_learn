@@ -1,0 +1,34 @@
+<section class="mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">Available Houses</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% registeredHomes.forEach(home =>{ %>
+                <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden relative">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center overflow-hidden">
+                        <img src="<%= home.photo %>" alt="house-image" class="object-cover w-full h-full" />
+                    </div>
+                    <%- include('../partials/favourites',{home:home}) %>
+                    <div class="p-6">
+                        <div class="bg-gray-50 p-3 rounded-lg mb-3">
+                            <p class="text-lg font-semibold text-gray-900">Name: <%= home.name %></p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg mb-3">
+                            <p class="text-lg font-semibold text-gray-900">Address: <%= home.address %></p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg mb-3">
+                            <p class="text-lg font-semibold text-gray-900">Price: $<%= home.price %>/ night</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg mb-3">
+                            <p class="text-lg font-semibold text-gray-900">Rating: <%= home.rating %></p>
+                        </div>
+                        <p class="text-gray-600 text-sm">Comfortable accommodation waiting for you</p>
+                    </div>
+                    <div class="mt-auto flex gap-3 p-6 pt-0">
+                        <button type="button" class="px-4 py-2 rounded-full bg-green border border-green-600 text-gray-800 text-sm font-semibold shadow-sm hover:bg-green-100 hover:shadow-md-green transition duration-200">
+                            Book
+                        </button>
+                        <a href="/home/<%= home.id %>" class="px-4 py-2 rounded-full bg-green border border-green-600 text-gray-800 text-sm font-semibold shadow-sm hover:bg-green-100 hover:shadow-md-green transition duration-200">Details</a>
+                    </div>
+                </div>
+           <% }) %>
+        </div>
+    </section>

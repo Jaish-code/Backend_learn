@@ -1,0 +1,21 @@
+{
+  "name": "lect",
+  "version": "1.0.0",
+  "description": "airbnb",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon app.js & npm run tailwind"
+  },
+  "author": "Jaish",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21"
+  },
+  "keywords": []
+}

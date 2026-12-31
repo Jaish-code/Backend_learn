@@ -1,0 +1,22 @@
+    <header class="shadow-md">
+        <nav class="flex items-center justify-between bg-white px-6 py-4 text-gray-800">
+            <div class="flex items-center space-x-8">
+                <a href="/" class="text-2xl font-bold text-red-500">Airbnb Clone</a>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="/home" class="<%= currentPage === 'home' ? 'text-red-500' : 'hover:text-red-500' %> text-sm font-medium  transition">Home</a>
+                <a href="/host/add-home" class="<%= currentPage === 'host-home' ? 'text-red-500' : 'hover:text-red-500' %> text-sm font-medium  transition">Host Your House</a>
+                <a href="/host/host-home-list" class="<%= currentPage === 'hostHomeList' ? 'text-red-500' : 'hover:text-red-500' %> text-sm font-medium  transition">Host Home List</a>
+                <a href="/bookings" title="Bookings" aria-label="Bookings" class="flex items-center justify-center rounded-full p-2 text-sm font-medium transition <%= currentPage === 'bookings' ? 'bg-red-100 text-red-500' : 'text-gray-500 hover:text-red-500 hover:bg-red-100' %>">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5 fill-current">
+                        <path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v10a1 1 0 01-1 1H6a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h6V7a3 3 0 00-6 0v3zm-2 2v8h10v-8H7z" />
+                    </svg>
+                </a>
+                <a href="/favourites" class="flex items-center justify-center rounded-full p-2 text-sm font-medium transition <%= currentPage === 'favourites' ? 'bg-red-100 text-red-500' : 'text-gray-500 hover:text-red-500 hover:bg-red-100' %>" aria-label="Favorite list">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5 fill-current">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                    </svg>
+                </a>
+            </div>
+        </nav>
+    </header>

@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+    </head>
+
+    <body class="font-[Arial,Helvetica,sans-serif] text-[#222]">
+        <%- include('../partials/nav') %>
+
+            <main class="mx-auto max-w-[1120px] px-4 py-8 pb-16 md:px-6 md:py-12 md:pb-20">
+                <h1 class="mb-7 text-[28px] leading-9 md:text-[32px] md:leading-9">My favourites</h1>
+
+                <% if (favourites && favourites.length) { %>
+                    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-6"
+                        aria-label="Favourite homes">
+                        <% favourites.forEach(home=> { %>
+                            <article class="relative min-w-0">
+                                <img class="aspect-[20/19] w-full rounded-2xl bg-[#ddd] object-cover"
+                                    src="<%= home.photo %>" alt="<%= home.houseName %>" />
+                                <form action="/delete-favourites/<%=home.id%>" method="POST">
+                                                                        <!-- <input type="hidden" name="id" value="<%=home.id%>"> -->
+                                    <button
+                                        class="absolute right-3 top-3 rounded-full border-0 bg-white/90 px-3 py-2 text-sm font-medium text-[#ff385c] shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
+                                        type="submit"
+                                        aria-label="Remove <%= home.houseName %> from favourites">Remove Favourite</button>
+                                </form>
+                                <div class="pt-[10px]">
+                                    <h2 class="mb-1 truncate text-[15px] leading-[19px]">
+                                        <%= home.houseName %>
+                                    </h2>
+                                    <p class="mb-[6px] text-[15px] leading-[19px] text-[#717171]">
+                                        <%= home.location %>
+                                    </p>
+                                    <p class="text-[15px] leading-[19px]"><strong class="font-bold">$<%= home.price%>
+                                                </strong> night</p>
+                                </div>
+                            </article>
+                            <% }) %>
+                    </section>
+                    <% } else { %>
+                        <div class="rounded-2xl border border-[#ddd] px-6 py-14 text-center">
+                            <h2 class="mb-2 text-xl font-semibold">No favourites yet</h2>
+                            <p>Homes you save will appear here.</p>
+                        </div>
+                        <% } %>
+            </main>
+    </body>
+
+    </html>

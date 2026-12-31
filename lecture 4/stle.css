@@ -1,0 +1,22 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+.container{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background-color: black;
+}
+
+.container a{
+    text-decoration: none;
+    color: white;
+}
+
+.container a:hover{
+    text-decoration: underline;
+    color: yellow;
+}

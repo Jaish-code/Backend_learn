@@ -1,0 +1,64 @@
+<%-include('../partials/header')%>
+</head>
+<body>
+<%-include('../partials/nav')%>
+<main class="container" style="max-width:1100px; margin:30px auto; font-family: Arial, Helvetica, sans-serif;">
+    <div class="detail-grid" style="display:grid; grid-template-columns: 2fr 1fr; gap:24px; align-items:start;">
+        <section class="gallery-and-info" style="">
+            <div class="gallery" style="display:flex; gap:12px; margin-bottom:18px;">
+                <img src="<%= homes.photo %>" alt="<%= homes.name %>" style="width:100%; height:420px; object-fit:cover; border-radius:12px;" />
+            </div>
+
+            <div class="heading" style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                    <h1 style="margin:0 0 6px; font-size:26px;"><%= homes.name %></h1>
+                    <p style="margin:0; color:#717171; font-size:14px;"><%= homes.address %></p>
+                </div>
+                <div style="text-align:right; color:#222;">
+                    <div style="font-weight:600;"><%= homes.rating %> ★</div>
+                    <div style="font-size:13px; color:#666;">(based on reviews)</div>
+                </div>
+            </div>
+
+            <hr style="margin:18px 0; border:none; border-top:1px solid #eee;" />
+
+            <div class="details" style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:18px;">
+                <div style="min-width:160px;"><strong>Type</strong><div style="color:#555;"><%= homes.type || 'Entire place' %></div></div>
+                <div style="min-width:160px;"><strong>Guests</strong><div style="color:#555;"><%= homes.guests || '4' %></div></div>
+                <div style="min-width:160px;"><strong>Bedrooms</strong><div style="color:#555;"><%= homes.bedrooms || '2' %></div></div>
+                <div style="min-width:160px;"><strong>Bathrooms</strong><div style="color:#555;"><%= homes.bathrooms || '1' %></div></div>
+            </div>
+
+            <div class="description" style="color:#333; line-height:1.5;">
+                <h3 style="margin:0 0 8px;">About this space</h3>
+                <p style="margin:0 0 12px;"><%= homes.description || 'A cozy and comfortable stay with all essentials provided. Perfect location close to attractions.' %></p>
+
+                <h4 style="margin:12px 0 6px;">Amenities</h4>
+                <ul style="display:flex; gap:12px; flex-wrap:wrap; padding-left:18px; margin:0; color:#444;">
+                    <% (homes.amenities || ['WiFi','Kitchen','Heating']).forEach(function(item){ %>
+                        <li style="list-style:disc; margin-right:12px;"> <%= item %> </li>
+                    <% }) %>
+                </ul>
+            </div>
+        </section>
+
+        <aside class="booking" style="border:1px solid #eee; padding:18px; border-radius:12px; height:fit-content;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="font-size:18px; font-weight:700;">$<%= homes.price %></div>
+                <div style="color:#666; font-size:13px;">per night</div>
+            </div>
+
+            <div style="display:flex; gap:8px; margin:12px 0;">
+                <input type="date" style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;" />
+                <input type="date" style="flex:1; padding:8px; border:1px solid #ddd; border-radius:6px;" />
+            </div>
+
+            <button style="width:100%; background:#ff385c; color:#fff; padding:10px; border:none; border-radius:8px; font-weight:600; cursor:pointer;">Reserve</button>
+
+            <div style="margin-top:12px; font-size:13px; color:#666;">Free cancellation for 48 hours.</div>
+        </aside>
+    </div>
+</main>
+
+</body>
+</html>

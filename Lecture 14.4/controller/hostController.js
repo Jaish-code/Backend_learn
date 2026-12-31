@@ -1,0 +1,49 @@
+const Home = require("../models/homes");
+
+exports.getAddHome = (req, res) => {
+  res.render("./host/edit-home", {
+    pageTitle: "Hosting Form",
+    currentPage: "host-home",
+    editing: false
+  });
+};
+
+exports.postAddHome = (req, res) => {
+  const home = new Home(
+    req.body.houseName,
+    req.body.location,
+    req.body.price,
+    req.body.rating,
+    req.body.photo,
+  );
+  home.save();
+  res.redirect('/host/host-home-list');
+};
+
+exports.getEditHome = (req, res, next) => {
+  const homeId = req.params.homeId;
+  const editing = req.query.editing === "true";
+  Home.findById(homeId, (home) => {
+    if (!home) {
+      console.log("Home not found for editing");
+      return res.redirect("/host/host-home-list");
+    }
+    console.log(homeId, editing, home);
+    res.render("./host/edit-home", {
+      pageTitle: "Edit Your Home",
+      currentPage: "host-home",
+      editing: editing,
+      home: home,
+    });
+  });
+};
+
+exports.hostHomeList = (req, res, next) => {
+  Home.fetchAll((registeredHomes) => {
+    res.render("./host/host-home-list", {
+      registeredHomes: registeredHomes,
+      pageTitle: "Host Home List",
+      currentPage: "hostHomeList",
+    });
+  });
+};
